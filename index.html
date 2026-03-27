@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loom Jhoom Foundation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: #fff;
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+}
+
+/* 🌄 Background Image */
+.bg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: url('bg.png') no-repeat center center/cover;
+    z-index: -2;
+}
+
+/* 🌑 Overlay */
+.overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        rgba(0,0,0,0.5),
+        rgba(0,0,0,0.75)
+    );
+    z-index: -1;
+}
+
+/* 🪔 Mandana Style Border */
+.border {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* outer frame */
+.border::before {
+    content: "";
+    position: absolute;
+    inset: 15px;
+    border: 3px solid #f4e1c1;
+}
+
+/* inner pattern line */
+.border::after {
+    content: "";
+    position: absolute;
+    inset: 30px;
+    border: 2px dashed #d4a373;
+}
+
+/* 🌼 Mandana Corners */
+.corner {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border: 3px solid #f4e1c1;
+}
+
+.top-left { top: 10px; left: 10px; border-right: none; border-bottom: none; }
+.top-right { top: 10px; right: 10px; border-left: none; border-bottom: none; }
+.bottom-left { bottom: 10px; left: 10px; border-right: none; border-top: none; }
+.bottom-right { bottom: 10px; right: 10px; border-left: none; border-top: none; }
+
+/* Logo */
+.logo {
+    position: absolute;
+    top: 25px;
+    left: 40px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo img {
+    height: 165px;
+}
+
+/* Hero */
+.container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    text-align: center;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    letter-spacing: 2px;
+}
+
+h2 {
+    margin-bottom: 20px;
+    color: #f4e1c1;
+}
+
+/* Camel */
+.camel {
+    width: 180px;
+    margin: 25px 0;
+    opacity: 0.9;
+}
+
+/* Timer */
+.timer {
+    display: flex;
+    gap: 20px;
+}
+
+.time-box {
+    background: rgba(0,0,0,0.6);
+    padding: 15px 20px;
+    border-radius: 12px;
+    border: 1px solid #d4a373;
+    backdrop-filter: blur(4px);
+}
+
+.time-box span {
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+.label {
+    font-size: 0.8rem;
+    color: #f4e1c1;
+}
+
+/* Footer */
+footer {
+    position: absolute;
+    bottom: 15px;
+    width: 100%;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #ddd;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+<div class="overlay"></div>
+
+<!-- Border -->
+<div class="border"></div>
+<div class="corner top-left"></div>
+<div class="corner top-right"></div>
+<div class="corner bottom-left"></div>
+<div class="corner bottom-right"></div>
+
+<!-- Logo -->
+<div class="logo">
+    <img src="Main Logo.png" alt="logo">
+</div>
+
+<!-- Content -->
+<div class="container">
+    <h1>Loom Jhoom</h1>
+    <h2>Celebrating Rajasthan's Art & Tradition</h2>
+
+    <img class="camel" src="camels.svg">
+
+    <h2>Launching In</h2>
+
+    <div class="timer" id="timer">
+        <div class="time-box"><span id="days">00</span><div class="label">Days</div></div>
+        <div class="time-box"><span id="hours">00</span><div class="label">Hours</div></div>
+        <div class="time-box"><span id="minutes">00</span><div class="label">Minutes</div></div>
+        <div class="time-box"><span id="seconds">00</span><div class="label">Seconds</div></div>
+    </div>
+</div>
+
+<footer style="margin-bottom: 60px;">
+    © 2026 Loom Jhoom Foundation • Rajasthan Folk and Tradition Revival
+</footer>
+
+<script>
+const launchDate = new Date("May 15, 2026 00:00:00").getTime();
+
+setInterval(() => {
+    const now = new Date().getTime();
+    const diff = launchDate - now;
+
+    document.getElementById("days").innerText = Math.floor(diff / (1000*60*60*24));
+    document.getElementById("hours").innerText = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+    document.getElementById("minutes").innerText = Math.floor((diff % (1000*60*60)) / (1000*60));
+    document.getElementById("seconds").innerText = Math.floor((diff % (1000*60)) / 1000);
+}, 1000);
+</script>
+
+</body>
+</html>
